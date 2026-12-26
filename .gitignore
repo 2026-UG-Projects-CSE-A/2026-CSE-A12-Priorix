@@ -4,3 +4,16 @@ dist/
 .env.*
 !.env.example
 *.local
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.csv
+*.parquet
+*.pt
+*.bin
+*.safetensors
+datasets/
+/models/
+checkpoints/

@@ -1,0 +1,26 @@
+{
+  "experiment": "experiment_01_predictive_signal_validation",
+  "dataset_path": "C:\\Users\\ULLAS\\.cache\\kagglehub\\datasets\\suraj520\\customer-support-ticket-dataset\\versions\\1\\customer_support_tickets.csv",
+  "random_seed": 42,
+  "input_features": [
+    "Ticket Subject",
+    "Ticket Description"
+  ],
+  "excluded_post_resolution_fields": [
+    "Ticket Status",
+    "Resolution",
+    "First Response Time",
+    "Time to Resolution",
+    "Customer Satisfaction Rating"
+  ],
+  "model": {
+    "vectorizer": "TfidfVectorizer(ngram_range=(1,2), max_features=20000, sublinear_tf=True)",
+    "classifier": "LogisticRegression(max_iter=1000, random_state=42)"
+  },
+  "splits": {
+    "strategy": "GroupShuffleSplit on normalized Ticket Description (70/15/15)",
+    "train_rows": 5923,
+    "val_rows": 1294,
+    "test_rows": 1252
+  }
+}

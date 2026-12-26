@@ -1,0 +1,1431 @@
+{
+  "config": {
+    "experiment": "experiment_01_predictive_signal_validation",
+    "dataset_path": "C:\\Users\\ULLAS\\.cache\\kagglehub\\datasets\\suraj520\\customer-support-ticket-dataset\\versions\\1\\customer_support_tickets.csv",
+    "random_seed": 42,
+    "input_features": [
+      "Ticket Subject",
+      "Ticket Description"
+    ],
+    "excluded_post_resolution_fields": [
+      "Ticket Status",
+      "Resolution",
+      "First Response Time",
+      "Time to Resolution",
+      "Customer Satisfaction Rating"
+    ],
+    "model": {
+      "vectorizer": "TfidfVectorizer(ngram_range=(1,2), max_features=20000, sublinear_tf=True)",
+      "classifier": "LogisticRegression(max_iter=1000, random_state=42)"
+    },
+    "splits": {
+      "strategy": "GroupShuffleSplit on normalized Ticket Description (70/15/15)",
+      "train_rows": 5923,
+      "val_rows": 1294,
+      "test_rows": 1252
+    }
+  },
+  "dataset_quality": {
+    "total_rows": 8469,
+    "unique_normalized_descriptions": 8066,
+    "repeated_normalized_description_groups": 54,
+    "extra_duplicate_rows": 403,
+    "repeated_groups_with_conflicting_ticket_type": 49,
+    "repeated_groups_with_conflicting_ticket_priority": 49,
+    "conflict_examples": [
+      {
+        "occurrences": 2,
+        "description_preview": "I'm facing issues logging into my {product_purchased} account. It says my account is locked. What should I do to unlock it? I'm worried that",
+        "ticket_types": {
+          "Cancellation request": 1,
+          "Product inquiry": 1
+        },
+        "ticket_priorities": {
+          "Low": 1,
+          "High": 1
+        }
+      },
+      {
+        "occurrences": 25,
+        "description_preview": "I'm having an issue with the {product_purchased}. Please assist. I need assistance as soon as possible because it's affecting my work and pr",
+        "ticket_types": {
+          "Product inquiry": 1,
+          "Cancellation request": 6,
+          "Refund request": 3,
+          "Billing inquiry": 5,
+          "Technical issue": 10
+        },
+        "ticket_priorities": {
+          "Critical": 5,
+          "High": 3,
+          "Medium": 12,
+          "Low": 5
+        }
+      },
+      {
+        "occurrences": 15,
+        "description_preview": "I'm having an issue with the {product_purchased}. Please assist. I rely heavily on my {product_purchased} for my daily tasks, and this issue",
+        "ticket_types": {
+          "Technical issue": 5,
+          "Cancellation request": 3,
+          "Product inquiry": 3,
+          "Refund request": 3,
+          "Billing inquiry": 1
+        },
+        "ticket_priorities": {
+          "Medium": 4,
+          "Critical": 6,
+          "High": 4,
+          "Low": 1
+        }
+      },
+      {
+        "occurrences": 25,
+        "description_preview": "I'm having an issue with the {product_purchased}. Please assist. I'm concerned about the security of my {product_purchased} and would like t",
+        "ticket_types": {
+          "Technical issue": 5,
+          "Refund request": 9,
+          "Billing inquiry": 1,
+          "Cancellation request": 4,
+          "Product inquiry": 6
+        },
+        "ticket_priorities": {
+          "Low": 6,
+          "Critical": 5,
+          "High": 10,
+          "Medium": 4
+        }
+      },
+      {
+        "occurrences": 12,
+        "description_preview": "I'm having an issue with the {product_purchased}. Please assist. I'm experiencing this issue on multiple devices of the same model, so it se",
+        "ticket_types": {
+          "Refund request": 4,
+          "Technical issue": 3,
+          "Cancellation request": 3,
+          "Billing inquiry": 1,
+          "Product inquiry": 1
+        },
+        "ticket_priorities": {
+          "Medium": 5,
+          "Critical": 4,
+          "High": 2,
+          "Low": 1
+        }
+      }
+    ],
+    "rows_with_placeholders": 8469,
+    "placeholder_rate": 1.0,
+    "placeholder_counts": {
+      "{product_purchased}": 13873,
+      "{Product_id}": 4,
+      "{error_message}": 472,
+      "{number}": 1,
+      "{item}": 3,
+      "{Product_purchased}": 18,
+      "{product_purchased_id}": 3,
+      "{product_id}": 52,
+      "{item_category}": 1,
+      "{product}": 13,
+      "{user}": 1,
+      "{user_id}": 2,
+      "{app_id}": 2,
+      "{product_purchased_at}": 1,
+      "{product_purchased_subsidized}": 1,
+      "{name}": 9,
+      "{product_available}": 1,
+      "{product_cred_id_id}": 1,
+      "{product_purchased_count}": 1,
+      "{Product_Purchased_}": 1,
+      "{product_paydirt}": 1,
+      "{_product_id}": 1,
+      "{product_product_purchased}": 3,
+      "{Product_Purchased}": 2,
+      "{Product_purchased_account_loggedIn}": 1,
+      "{product_name}": 34,
+      "{product_price}": 13,
+      "{product_time}": 1,
+      "{product_for_all}": 2,
+      "{product_purchased_value}": 2,
+      "{product_add}": 1,
+      "{product_product_name}": 1,
+      "{Product}": 6,
+      "{product_product_changed}": 1,
+      "{hashtag}": 1,
+      "{purchase}": 1,
+      "{product_item}": 3,
+      "{product_item_name}": 1,
+      "{product_product}": 6,
+      "{product_purchases}": 6,
+      "{device_name}": 1,
+      "{product_ref}": 1,
+      "{purchases}": 1,
+      "{product_purchase}": 3,
+      "{tiddlers_id}": 1,
+      "{product_finance_addresses}": 1,
+      "{product_description}": 1,
+      "{item_name}": 2,
+      "{my_device_id}": 1,
+      "{customer_address}": 1,
+      "{purchase_code}": 1,
+      "{purchase_price}": 1,
+      "{product_selected}": 2,
+      "{products_purchased}": 3,
+      "{ProductId}": 2,
+      "{ProductID}": 3,
+      "{value}": 2,
+      "{title}": 1,
+      "{id}": 6,
+      "{product_sub_featured_image}": 1,
+      "{content}": 2,
+      "{product_purchased_info}": 1,
+      "{product_sold}": 1,
+      "{product_purchased_name}": 2,
+      "{purchased_name}": 1,
+      "{model}": 2,
+      "{product_purchased_number}": 1,
+      "{product_purchased_payment}": 1,
+      "{product_purchased_product}": 1,
+      "{i}": 1,
+      "{product_type}": 4,
+      "{product_name_format}": 1,
+      "{product_featured_image_url}": 1,
+      "{Product_name}": 2,
+      "{app_number}": 1,
+      "{manufacturer}": 1,
+      "{Name}": 1,
+      "{product_not_applied}": 1,
+      "{sizes_for_trucular}": 1,
+      "{0}": 2,
+      "{Version}": 1,
+      "{ProductKey}": 1,
+      "{String}": 1,
+      "{CultureVariant}": 1,
+      "{citations}": 1,
+      "{productID}": 1,
+      "{input_order_key}": 1,
+      "{product_size}": 1,
+      "{rpi}": 1,
+      "{rxpi}": 1,
+      "{product_paid}": 3,
+      "{1}": 2,
+      "{product_packaged}": 2,
+      "{Product_Purchased_0}": 1,
+      "{Product_Purchased_1}": 1,
+      "{product_title}": 3,
+      "{ProductPurchases}": 2,
+      "{ProductName}": 2,
+      "{product_purchased_by}": 1,
+      "{product_purchas}": 1,
+      "{product_distributed}": 1,
+      "{product_muted}": 1,
+      "{products_to_count}": 1,
+      "{order_id}": 2,
+      "{url}": 1,
+      "{item_id}": 5,
+      "{product_order}": 1,
+      "{product_num_purchases}": 1,
+      "{Id}": 1,
+      "{product_cannot_trade}": 1,
+      "{order_item}": 1,
+      "{review}": 1,
+      "{review_id}": 3,
+      "{item_purchase}": 1,
+      "{purchase_type}": 1,
+      "{order_name}": 1,
+      "{product_paid_by}": 1,
+      "{input_id}": 1,
+      "{product_url}": 1,
+      "{product_cursed}": 1,
+      "{sommer}": 1,
+      "{Product_Product_Price}": 1,
+      "{product_sell}": 1,
+      "{product_discount}": 1,
+      "{product_product_price}": 1,
+      "{product_request}": 1,
+      "{name_purchased}": 1,
+      "{products}": 2,
+      "{Product_purchases}": 1,
+      "{Product_Purchasing}": 2,
+      "{product_purchased_message}": 1,
+      "{product_value}": 1,
+      "{product_prod}": 1,
+      "{purchased}": 1,
+      "{product_brand}": 1,
+      "{model_name}": 1,
+      "{product_purchasing}": 4,
+      "{product_promo}": 1,
+      "{product_promo_item}": 1,
+      "{product_sell_code}": 1,
+      "{product_store}": 1,
+      "{item_purchased}": 1,
+      "{product_purchased_address}": 1,
+      "{price_tag}": 1,
+      "{product_natures}": 1,
+      "{product_product_id}": 2,
+      "{user_mode}": 1,
+      "{product_ex_name}": 1,
+      "{product_ex_status}": 1,
+      "{product_page}": 1,
+      "{product_props}": 1,
+      "{product_pricing}": 1,
+      "{product_amount}": 1,
+      "{ItemID}": 1,
+      "{product_prepaid}": 1,
+      "{item_price}": 1,
+      "{product_updated}": 2,
+      "{product_category}": 1,
+      "{slowly}": 1,
+      "{product_product_details}": 1,
+      "{product_purchased_device}": 1,
+      "{product_app_id}": 1,
+      "{product_payment}": 1,
+      "{key}": 1,
+      "{product_color}": 1,
+      "{product_purchased_keyword}": 1,
+      "{project_id}": 1,
+      "{application_id}": 1,
+      "{product_refresh_to}": 1,
+      "{review_created}": 1,
+      "{review_total_refresh}": 1,
+      "{this}": 1,
+      "{product_created}": 1,
+      "{product__label}": 1,
+      "{product_purchased_last1}": 1,
+      "{product_purchased_last2}": 1,
+      "{product_purchased_last_updated_day}": 1,
+      "{your_device_id}": 1,
+      "{product_prompt}": 1,
+      "{product_added}": 1,
+      "{Product_Price}": 1,
+      "{order_number}": 1,
+      "{product_product_required}": 1,
+      "{solutions_cancel}": 1,
+      "{product_purchased_1}": 2,
+      "{Purchased}": 1,
+      "{Product_Name}": 2,
+      "{product_purchased_amount}": 1,
+      "{product_purchased_0}": 1,
+      "{product_purchased_2}": 1,
+      "{product_paid_1}": 1
+    },
+    "subject_refund_with_other_ticket_type_count": 457,
+    "subject_vs_type_sample_crosstab": {
+      "Billing inquiry": {
+        "Account access": 103,
+        "Battery life": 106,
+        "Cancellation request": 82,
+        "Data loss": 89,
+        "Delivery problem": 115,
+        "Display issue": 91
+      },
+      "Cancellation request": {
+        "Account access": 92,
+        "Battery life": 104,
+        "Cancellation request": 103,
+        "Data loss": 115,
+        "Delivery problem": 114,
+        "Display issue": 103
+      },
+      "Product inquiry": {
+        "Account access": 107,
+        "Battery life": 101,
+        "Cancellation request": 85,
+        "Data loss": 91,
+        "Delivery problem": 109,
+        "Display issue": 80
+      },
+      "Refund request": {
+        "Account access": 108,
+        "Battery life": 119,
+        "Cancellation request": 109,
+        "Data loss": 97,
+        "Delivery problem": 107,
+        "Display issue": 99
+      },
+      "Technical issue": {
+        "Account access": 99,
+        "Battery life": 112,
+        "Cancellation request": 108,
+        "Data loss": 99,
+        "Delivery problem": 116,
+        "Display issue": 105
+      }
+    }
+  },
+  "ticket_type": {
+    "target": "Ticket Type",
+    "num_classes": 5,
+    "labels": [
+      "Billing inquiry",
+      "Cancellation request",
+      "Product inquiry",
+      "Refund request",
+      "Technical issue"
+    ],
+    "majority_baseline": {
+      "validation": {
+        "accuracy": 0.1878,
+        "macro_precision": 0.0376,
+        "macro_recall": 0.2,
+        "macro_f1": 0.0632,
+        "labels": [
+          "Billing inquiry",
+          "Cancellation request",
+          "Product inquiry",
+          "Refund request",
+          "Technical issue"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            250,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            243,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            254,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            277,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            270,
+            0,
+            0,
+            0
+          ]
+        ],
+        "classification_report": {
+          "Billing inquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 250.0
+          },
+          "Cancellation request": {
+            "precision": 0.18778979907264295,
+            "recall": 1.0,
+            "f1-score": 0.3162003903708523,
+            "support": 243.0
+          },
+          "Product inquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 254.0
+          },
+          "Refund request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 277.0
+          },
+          "Technical issue": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 270.0
+          },
+          "accuracy": 0.18778979907264295,
+          "macro avg": {
+            "precision": 0.03755795981452859,
+            "recall": 0.2,
+            "f1-score": 0.06324007807417045,
+            "support": 1294.0
+          },
+          "weighted avg": {
+            "precision": 0.03526500863574362,
+            "recall": 0.18778979907264295,
+            "f1-score": 0.059379207774433625,
+            "support": 1294.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.1893,
+        "macro_precision": 0.0379,
+        "macro_recall": 0.2,
+        "macro_f1": 0.0637,
+        "labels": [
+          "Billing inquiry",
+          "Cancellation request",
+          "Product inquiry",
+          "Refund request",
+          "Technical issue"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            254,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            237,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            234,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            264,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            263,
+            0,
+            0,
+            0
+          ]
+        ],
+        "classification_report": {
+          "Billing inquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 254.0
+          },
+          "Cancellation request": {
+            "precision": 0.18929712460063897,
+            "recall": 1.0,
+            "f1-score": 0.3183344526527871,
+            "support": 237.0
+          },
+          "Product inquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 234.0
+          },
+          "Refund request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 264.0
+          },
+          "Technical issue": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 263.0
+          },
+          "accuracy": 0.18929712460063897,
+          "macro avg": {
+            "precision": 0.037859424920127796,
+            "recall": 0.2,
+            "f1-score": 0.06366689053055742,
+            "support": 1252.0
+          },
+          "weighted avg": {
+            "precision": 0.03583340138206984,
+            "recall": 0.18929712460063897,
+            "f1-score": 0.06025979654849084,
+            "support": 1252.0
+          }
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "validation": {
+        "accuracy": 0.1777,
+        "macro_precision": 0.1785,
+        "macro_recall": 0.1778,
+        "macro_f1": 0.1769,
+        "labels": [
+          "Billing inquiry",
+          "Cancellation request",
+          "Product inquiry",
+          "Refund request",
+          "Technical issue"
+        ],
+        "confusion_matrix": [
+          [
+            37,
+            60,
+            42,
+            61,
+            50
+          ],
+          [
+            33,
+            52,
+            56,
+            47,
+            55
+          ],
+          [
+            47,
+            62,
+            40,
+            48,
+            57
+          ],
+          [
+            47,
+            75,
+            44,
+            50,
+            61
+          ],
+          [
+            48,
+            75,
+            37,
+            59,
+            51
+          ]
+        ],
+        "classification_report": {
+          "Billing inquiry": {
+            "precision": 0.17452830188679244,
+            "recall": 0.148,
+            "f1-score": 0.16017316017316016,
+            "support": 250.0
+          },
+          "Cancellation request": {
+            "precision": 0.16049382716049382,
+            "recall": 0.2139917695473251,
+            "f1-score": 0.18342151675485008,
+            "support": 243.0
+          },
+          "Product inquiry": {
+            "precision": 0.182648401826484,
+            "recall": 0.15748031496062992,
+            "f1-score": 0.16913319238900634,
+            "support": 254.0
+          },
+          "Refund request": {
+            "precision": 0.18867924528301888,
+            "recall": 0.18050541516245489,
+            "f1-score": 0.18450184501845018,
+            "support": 277.0
+          },
+          "Technical issue": {
+            "precision": 0.18613138686131386,
+            "recall": 0.18888888888888888,
+            "f1-score": 0.1875,
+            "support": 270.0
+          },
+          "accuracy": 0.1777434312210201,
+          "macro avg": {
+            "precision": 0.17849623260362063,
+            "recall": 0.17777327771185975,
+            "f1-score": 0.17694594286709336,
+            "support": 1294.0
+          },
+          "weighted avg": {
+            "precision": 0.17893693580492737,
+            "recall": 0.1777434312210201,
+            "f1-score": 0.17720754293016763,
+            "support": 1294.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.1813,
+        "macro_precision": 0.1811,
+        "macro_recall": 0.1818,
+        "macro_f1": 0.1808,
+        "labels": [
+          "Billing inquiry",
+          "Cancellation request",
+          "Product inquiry",
+          "Refund request",
+          "Technical issue"
+        ],
+        "confusion_matrix": [
+          [
+            30,
+            62,
+            44,
+            62,
+            56
+          ],
+          [
+            41,
+            46,
+            23,
+            61,
+            66
+          ],
+          [
+            32,
+            50,
+            50,
+            45,
+            57
+          ],
+          [
+            54,
+            52,
+            52,
+            49,
+            57
+          ],
+          [
+            42,
+            64,
+            56,
+            49,
+            52
+          ]
+        ],
+        "classification_report": {
+          "Billing inquiry": {
+            "precision": 0.1507537688442211,
+            "recall": 0.11811023622047244,
+            "f1-score": 0.13245033112582782,
+            "support": 254.0
+          },
+          "Cancellation request": {
+            "precision": 0.1678832116788321,
+            "recall": 0.1940928270042194,
+            "f1-score": 0.18003913894324852,
+            "support": 237.0
+          },
+          "Product inquiry": {
+            "precision": 0.2222222222222222,
+            "recall": 0.21367521367521367,
+            "f1-score": 0.2178649237472767,
+            "support": 234.0
+          },
+          "Refund request": {
+            "precision": 0.18421052631578946,
+            "recall": 0.1856060606060606,
+            "f1-score": 0.18490566037735848,
+            "support": 264.0
+          },
+          "Technical issue": {
+            "precision": 0.18055555555555555,
+            "recall": 0.19771863117870722,
+            "f1-score": 0.18874773139745918,
+            "support": 263.0
+          },
+          "accuracy": 0.18130990415335463,
+          "macro avg": {
+            "precision": 0.1811250569233241,
+            "recall": 0.18184059373693467,
+            "f1-score": 0.18080155711823415,
+            "support": 1252.0
+          },
+          "weighted avg": {
+            "precision": 0.18066890456293522,
+            "recall": 0.18130990415335463,
+            "f1-score": 0.1803097443207087,
+            "support": 1252.0
+          }
+        }
+      }
+    },
+    "shuffled_sanity_check": {
+      "validation": {
+        "accuracy": 0.2094,
+        "macro_precision": 0.2097,
+        "macro_recall": 0.2092,
+        "macro_f1": 0.2088,
+        "labels": [
+          "Billing inquiry",
+          "Cancellation request",
+          "Product inquiry",
+          "Refund request",
+          "Technical issue"
+        ],
+        "confusion_matrix": [
+          [
+            43,
+            50,
+            51,
+            52,
+            54
+          ],
+          [
+            42,
+            52,
+            49,
+            41,
+            59
+          ],
+          [
+            41,
+            47,
+            58,
+            60,
+            48
+          ],
+          [
+            27,
+            61,
+            67,
+            59,
+            63
+          ],
+          [
+            47,
+            57,
+            51,
+            56,
+            59
+          ]
+        ],
+        "classification_report": {
+          "Billing inquiry": {
+            "precision": 0.215,
+            "recall": 0.172,
+            "f1-score": 0.19111111111111112,
+            "support": 250.0
+          },
+          "Cancellation request": {
+            "precision": 0.1947565543071161,
+            "recall": 0.2139917695473251,
+            "f1-score": 0.20392156862745098,
+            "support": 243.0
+          },
+          "Product inquiry": {
+            "precision": 0.21014492753623187,
+            "recall": 0.2283464566929134,
+            "f1-score": 0.2188679245283019,
+            "support": 254.0
+          },
+          "Refund request": {
+            "precision": 0.22014925373134328,
+            "recall": 0.21299638989169675,
+            "f1-score": 0.21651376146788992,
+            "support": 277.0
+          },
+          "Technical issue": {
+            "precision": 0.20848056537102475,
+            "recall": 0.21851851851851853,
+            "f1-score": 0.21338155515370705,
+            "support": 270.0
+          },
+          "accuracy": 0.20942812982998454,
+          "macro avg": {
+            "precision": 0.2097062601891432,
+            "recall": 0.20917062693009075,
+            "f1-score": 0.20875918417769218,
+            "support": 1294.0
+          },
+          "weighted avg": {
+            "precision": 0.20998744221374877,
+            "recall": 0.20942812982998454,
+            "f1-score": 0.20904984822453127,
+            "support": 1294.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.1997,
+        "macro_precision": 0.1975,
+        "macro_recall": 0.1994,
+        "macro_f1": 0.1973,
+        "labels": [
+          "Billing inquiry",
+          "Cancellation request",
+          "Product inquiry",
+          "Refund request",
+          "Technical issue"
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            59,
+            49,
+            51,
+            60
+          ],
+          [
+            31,
+            62,
+            50,
+            40,
+            54
+          ],
+          [
+            46,
+            55,
+            36,
+            49,
+            48
+          ],
+          [
+            47,
+            61,
+            38,
+            61,
+            57
+          ],
+          [
+            34,
+            59,
+            58,
+            56,
+            56
+          ]
+        ],
+        "classification_report": {
+          "Billing inquiry": {
+            "precision": 0.18134715025906736,
+            "recall": 0.1377952755905512,
+            "f1-score": 0.15659955257270694,
+            "support": 254.0
+          },
+          "Cancellation request": {
+            "precision": 0.20945945945945946,
+            "recall": 0.2616033755274262,
+            "f1-score": 0.2326454033771107,
+            "support": 237.0
+          },
+          "Product inquiry": {
+            "precision": 0.15584415584415584,
+            "recall": 0.15384615384615385,
+            "f1-score": 0.15483870967741936,
+            "support": 234.0
+          },
+          "Refund request": {
+            "precision": 0.23735408560311283,
+            "recall": 0.23106060606060605,
+            "f1-score": 0.23416506717850288,
+            "support": 264.0
+          },
+          "Technical issue": {
+            "precision": 0.20363636363636364,
+            "recall": 0.21292775665399238,
+            "f1-score": 0.20817843866171004,
+            "support": 263.0
+          },
+          "accuracy": 0.19968051118210864,
+          "macro avg": {
+            "precision": 0.19752824296043184,
+            "recall": 0.19944663353574593,
+            "f1-score": 0.19728543429349,
+            "support": 1252.0
+          },
+          "weighted avg": {
+            "precision": 0.1983941236108729,
+            "recall": 0.19968051118210864,
+            "f1-score": 0.1978562397136689,
+            "support": 1252.0
+          }
+        }
+      }
+    }
+  },
+  "ticket_priority": {
+    "target": "Ticket Priority",
+    "num_classes": 4,
+    "labels": [
+      "Critical",
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "majority_baseline": {
+      "validation": {
+        "accuracy": 0.2427,
+        "macro_precision": 0.0607,
+        "macro_recall": 0.25,
+        "macro_f1": 0.0976,
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            310
+          ],
+          [
+            0,
+            0,
+            0,
+            345
+          ],
+          [
+            0,
+            0,
+            0,
+            325
+          ],
+          [
+            0,
+            0,
+            0,
+            314
+          ]
+        ],
+        "classification_report": {
+          "Critical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 310.0
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 345.0
+          },
+          "Low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 325.0
+          },
+          "Medium": {
+            "precision": 0.2426584234930448,
+            "recall": 1.0,
+            "f1-score": 0.39054726368159204,
+            "support": 314.0
+          },
+          "accuracy": 0.2426584234930448,
+          "macro avg": {
+            "precision": 0.0606646058732612,
+            "recall": 0.25,
+            "f1-score": 0.09763681592039801,
+            "support": 1294.0
+          },
+          "weighted avg": {
+            "precision": 0.05888311049212988,
+            "recall": 0.2426584234930448,
+            "f1-score": 0.0947695833044976,
+            "support": 1294.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.2644,
+        "macro_precision": 0.0661,
+        "macro_recall": 0.25,
+        "macro_f1": 0.1045,
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            307
+          ],
+          [
+            0,
+            0,
+            0,
+            284
+          ],
+          [
+            0,
+            0,
+            0,
+            330
+          ],
+          [
+            0,
+            0,
+            0,
+            331
+          ]
+        ],
+        "classification_report": {
+          "Critical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 307.0
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 284.0
+          },
+          "Low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 330.0
+          },
+          "Medium": {
+            "precision": 0.26437699680511184,
+            "recall": 1.0,
+            "f1-score": 0.41819330385344283,
+            "support": 331.0
+          },
+          "accuracy": 0.26437699680511184,
+          "macro avg": {
+            "precision": 0.06609424920127796,
+            "recall": 0.25,
+            "f1-score": 0.10454832596336071,
+            "support": 1252.0
+          },
+          "weighted avg": {
+            "precision": 0.06989519643969011,
+            "recall": 0.26437699680511184,
+            "f1-score": 0.11056068975678081,
+            "support": 1252.0
+          }
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "validation": {
+        "accuracy": 0.2512,
+        "macro_precision": 0.2536,
+        "macro_recall": 0.252,
+        "macro_f1": 0.251,
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "confusion_matrix": [
+          [
+            84,
+            62,
+            56,
+            108
+          ],
+          [
+            84,
+            80,
+            81,
+            100
+          ],
+          [
+            80,
+            70,
+            71,
+            104
+          ],
+          [
+            76,
+            76,
+            72,
+            90
+          ]
+        ],
+        "classification_report": {
+          "Critical": {
+            "precision": 0.25925925925925924,
+            "recall": 0.2709677419354839,
+            "f1-score": 0.26498422712933756,
+            "support": 310.0
+          },
+          "High": {
+            "precision": 0.2777777777777778,
+            "recall": 0.2318840579710145,
+            "f1-score": 0.2527646129541864,
+            "support": 345.0
+          },
+          "Low": {
+            "precision": 0.25357142857142856,
+            "recall": 0.21846153846153846,
+            "f1-score": 0.23471074380165288,
+            "support": 325.0
+          },
+          "Medium": {
+            "precision": 0.22388059701492538,
+            "recall": 0.28662420382165604,
+            "f1-score": 0.25139664804469275,
+            "support": 314.0
+          },
+          "accuracy": 0.2511591962905719,
+          "macro avg": {
+            "precision": 0.2536222656558477,
+            "recall": 0.25198438554742325,
+            "f1-score": 0.2509640579824674,
+            "support": 1294.0
+          },
+          "weighted avg": {
+            "precision": 0.2541830954034811,
+            "recall": 0.2511591962905719,
+            "f1-score": 0.2508256886405407,
+            "support": 1294.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.2364,
+        "macro_precision": 0.2353,
+        "macro_recall": 0.235,
+        "macro_f1": 0.2333,
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "confusion_matrix": [
+          [
+            64,
+            81,
+            62,
+            100
+          ],
+          [
+            63,
+            60,
+            63,
+            98
+          ],
+          [
+            97,
+            75,
+            65,
+            93
+          ],
+          [
+            90,
+            79,
+            55,
+            107
+          ]
+        ],
+        "classification_report": {
+          "Critical": {
+            "precision": 0.20382165605095542,
+            "recall": 0.20846905537459284,
+            "f1-score": 0.20611916264090177,
+            "support": 307.0
+          },
+          "High": {
+            "precision": 0.2033898305084746,
+            "recall": 0.2112676056338028,
+            "f1-score": 0.20725388601036268,
+            "support": 284.0
+          },
+          "Low": {
+            "precision": 0.2653061224489796,
+            "recall": 0.19696969696969696,
+            "f1-score": 0.22608695652173913,
+            "support": 330.0
+          },
+          "Medium": {
+            "precision": 0.26884422110552764,
+            "recall": 0.32326283987915405,
+            "f1-score": 0.2935528120713306,
+            "support": 331.0
+          },
+          "accuracy": 0.2364217252396166,
+          "macro avg": {
+            "precision": 0.23534045752848431,
+            "recall": 0.2349922994643117,
+            "f1-score": 0.23325320431108354,
+            "support": 1252.0
+          },
+          "weighted avg": {
+            "precision": 0.23712014206560944,
+            "recall": 0.2364217252396166,
+            "f1-score": 0.23475508227275096,
+            "support": 1252.0
+          }
+        }
+      }
+    },
+    "shuffled_sanity_check": {
+      "validation": {
+        "accuracy": 0.2218,
+        "macro_precision": 0.225,
+        "macro_recall": 0.2228,
+        "macro_f1": 0.2208,
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "confusion_matrix": [
+          [
+            70,
+            72,
+            60,
+            108
+          ],
+          [
+            88,
+            67,
+            71,
+            119
+          ],
+          [
+            100,
+            62,
+            61,
+            102
+          ],
+          [
+            92,
+            79,
+            54,
+            89
+          ]
+        ],
+        "classification_report": {
+          "Critical": {
+            "precision": 0.2,
+            "recall": 0.22580645161290322,
+            "f1-score": 0.21212121212121213,
+            "support": 310.0
+          },
+          "High": {
+            "precision": 0.2392857142857143,
+            "recall": 0.19420289855072465,
+            "f1-score": 0.2144,
+            "support": 345.0
+          },
+          "Low": {
+            "precision": 0.24796747967479674,
+            "recall": 0.18769230769230769,
+            "f1-score": 0.2136602451838879,
+            "support": 325.0
+          },
+          "Medium": {
+            "precision": 0.21291866028708134,
+            "recall": 0.28343949044585987,
+            "f1-score": 0.24316939890710382,
+            "support": 314.0
+          },
+          "accuracy": 0.22179289026275115,
+          "macro avg": {
+            "precision": 0.22504296356189807,
+            "recall": 0.22278528707544887,
+            "f1-score": 0.22083771405305097,
+            "support": 1294.0
+          },
+          "weighted avg": {
+            "precision": 0.2256564618647789,
+            "recall": 0.22179289026275115,
+            "f1-score": 0.22064941785098138,
+            "support": 1294.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.2556,
+        "macro_precision": 0.2548,
+        "macro_recall": 0.2557,
+        "macro_f1": 0.2533,
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "confusion_matrix": [
+          [
+            82,
+            75,
+            67,
+            83
+          ],
+          [
+            70,
+            72,
+            48,
+            94
+          ],
+          [
+            85,
+            82,
+            62,
+            101
+          ],
+          [
+            93,
+            72,
+            62,
+            104
+          ]
+        ],
+        "classification_report": {
+          "Critical": {
+            "precision": 0.24848484848484848,
+            "recall": 0.2671009771986971,
+            "f1-score": 0.25745682888540034,
+            "support": 307.0
+          },
+          "High": {
+            "precision": 0.23920265780730898,
+            "recall": 0.2535211267605634,
+            "f1-score": 0.24615384615384617,
+            "support": 284.0
+          },
+          "Low": {
+            "precision": 0.2594142259414226,
+            "recall": 0.18787878787878787,
+            "f1-score": 0.2179261862917399,
+            "support": 330.0
+          },
+          "Medium": {
+            "precision": 0.27225130890052357,
+            "recall": 0.31419939577039274,
+            "f1-score": 0.2917251051893408,
+            "support": 331.0
+          },
+          "accuracy": 0.25559105431309903,
+          "macro avg": {
+            "precision": 0.2548382602835259,
+            "recall": 0.25567507190211025,
+            "f1-score": 0.2533154916300818,
+            "support": 1252.0
+          },
+          "weighted avg": {
+            "precision": 0.25554335551826435,
+            "recall": 0.25559105431309903,
+            "f1-score": 0.25353321890531644,
+            "support": 1252.0
+          }
+        }
+      }
+    }
+  },
+  "recommendations": {
+    "ticket_type": {
+      "verdict": "UNSUITABLE",
+      "reason": "TF-IDF + Logistic Regression achieves only 0.1813 accuracy and 0.1808 macro F1 on test, barely differing from the majority baseline (0.1893 acc) and shuffled-label sanity check (0.1997 acc, 0.1973 macro F1). The text does not carry genuine predictive signal for this label."
+    },
+    "ticket_priority": {
+      "verdict": "UNSUITABLE",
+      "reason": "TF-IDF + Logistic Regression achieves only 0.2364 accuracy and 0.2333 macro F1 on test, barely differing from the majority baseline (0.2644 acc) and shuffled-label sanity check (0.2556 acc, 0.2533 macro F1). The text does not carry genuine predictive signal for this label."
+    }
+  }
+}

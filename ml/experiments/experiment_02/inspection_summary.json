@@ -1,0 +1,479 @@
+{
+  "dataset_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "splits": {
+    "train": 26872
+  },
+  "total_rows": 26872,
+  "columns": {
+    "flags": "str",
+    "instruction": "str",
+    "category": "str",
+    "intent": "str",
+    "response": "str"
+  },
+  "missing_values": {
+    "flags": 0,
+    "instruction": 0,
+    "category": 0,
+    "intent": 0,
+    "response": 0
+  },
+  "text_column": "instruction",
+  "exact_duplicate_texts": 2237,
+  "normalized_duplicate_texts": 2598,
+  "repeated_text_intent_conflicts": 0,
+  "repeated_text_category_conflicts": 0,
+  "num_categories": 11,
+  "category_distribution": {
+    "ACCOUNT": 5986,
+    "ORDER": 3988,
+    "REFUND": 2992,
+    "INVOICE": 1999,
+    "CONTACT": 1999,
+    "PAYMENT": 1998,
+    "FEEDBACK": 1997,
+    "DELIVERY": 1994,
+    "SHIPPING": 1970,
+    "SUBSCRIPTION": 999,
+    "CANCEL": 950
+  },
+  "num_intents": 27,
+  "intent_distribution": {
+    "check_invoice": 1000,
+    "complaint": 1000,
+    "contact_customer_service": 1000,
+    "edit_account": 1000,
+    "switch_account": 1000,
+    "check_payment_methods": 999,
+    "contact_human_agent": 999,
+    "delivery_period": 999,
+    "get_invoice": 999,
+    "newsletter_subscription": 999,
+    "payment_issue": 999,
+    "registration_problems": 999,
+    "cancel_order": 998,
+    "place_order": 998,
+    "track_refund": 998,
+    "change_order": 997,
+    "check_refund_policy": 997,
+    "create_account": 997,
+    "get_refund": 997,
+    "review": 997,
+    "set_up_shipping_address": 997,
+    "delete_account": 995,
+    "delivery_options": 995,
+    "recover_password": 995,
+    "track_order": 995,
+    "change_shipping_address": 973,
+    "check_cancellation_fee": 950
+  },
+  "top_flags": {
+    "BL": 5212,
+    "BLQ": 2467,
+    "BIL": 2138,
+    "BLM": 1297,
+    "BILQ": 1057,
+    "BLQZ": 970,
+    "BLZ": 902,
+    "BKL": 862,
+    "BLMQ": 600,
+    "BEL": 533,
+    "BILM": 521,
+    "BCL": 484,
+    "BCIL": 427,
+    "BILQZ": 412,
+    "BILP": 363
+  },
+  "rows_with_placeholders": 6670,
+  "top_placeholders": {
+    "{{Order Number}}": 2907,
+    "{{Account Type}}": 1011,
+    "{{Person Name}}": 887,
+    "{{Account Category}}": 822,
+    "{{Refund Amount}}": 624,
+    "{{Currency Symbol}}": 372,
+    "{{Delivery City}}": 234,
+    "{{Delivery Country}}": 177,
+    "{{Invoice Number}}": 8
+  },
+  "examples_by_intent": {
+    "cancel_order": [
+      {
+        "category": "ORDER",
+        "intent": "cancel_order",
+        "flags": "B",
+        "instruction": "question about cancelling order {{Order Number}}"
+      },
+      {
+        "category": "ORDER",
+        "intent": "cancel_order",
+        "flags": "BQZ",
+        "instruction": "i have a question about cancelling oorder {{Order Number}}"
+      }
+    ],
+    "change_order": [
+      {
+        "category": "ORDER",
+        "intent": "change_order",
+        "flags": "BMW",
+        "instruction": "I try to change several bloody items of order {{Order Number}}"
+      },
+      {
+        "category": "ORDER",
+        "intent": "change_order",
+        "flags": "BL",
+        "instruction": "modifying purchase {{Order Number}}"
+      }
+    ],
+    "change_shipping_address": [
+      {
+        "category": "SHIPPING",
+        "intent": "change_shipping_address",
+        "flags": "BL",
+        "instruction": "give me information about a delivery address modification"
+      },
+      {
+        "category": "SHIPPING",
+        "intent": "change_shipping_address",
+        "flags": "BLQ",
+        "instruction": "need to update my address"
+      }
+    ],
+    "check_cancellation_fee": [
+      {
+        "category": "CANCEL",
+        "intent": "check_cancellation_fee",
+        "flags": "BCLWZ",
+        "instruction": "I can't ifnd the bloody termination charge, I need help"
+      },
+      {
+        "category": "CANCEL",
+        "intent": "check_cancellation_fee",
+        "flags": "BIL",
+        "instruction": "what is the fee for canceling the contract?"
+      }
+    ],
+    "check_invoice": [
+      {
+        "category": "INVOICE",
+        "intent": "check_invoice",
+        "flags": "BZ",
+        "instruction": "show me invoice{{Invoice Number}}"
+      },
+      {
+        "category": "INVOICE",
+        "intent": "check_invoice",
+        "flags": "BLMQZ",
+        "instruction": "need to see my invoicesfrom {{Person Name}}"
+      }
+    ],
+    "check_payment_methods": [
+      {
+        "category": "PAYMENT",
+        "intent": "check_payment_methods",
+        "flags": "BLZ",
+        "instruction": "I try to list your available payment methoids"
+      },
+      {
+        "category": "PAYMENT",
+        "intent": "check_payment_methods",
+        "flags": "BLZ",
+        "instruction": "I nneed help to list the accepted payment methods"
+      }
+    ],
+    "check_refund_policy": [
+      {
+        "category": "REFUND",
+        "intent": "check_refund_policy",
+        "flags": "BELPQZ",
+        "instruction": "i do not know hoow i could check ur reimbursement policy"
+      },
+      {
+        "category": "REFUND",
+        "intent": "check_refund_policy",
+        "flags": "BLZ",
+        "instruction": "help me check your money bck guarantee"
+      }
+    ],
+    "complaint": [
+      {
+        "category": "FEEDBACK",
+        "intent": "complaint",
+        "flags": "BL",
+        "instruction": "help me to file a claim"
+      },
+      {
+        "category": "FEEDBACK",
+        "intent": "complaint",
+        "flags": "BILQ",
+        "instruction": "where can i make a consumer claim against ur organization"
+      }
+    ],
+    "contact_customer_service": [
+      {
+        "category": "CONTACT",
+        "intent": "contact_customer_service",
+        "flags": "BL",
+        "instruction": "I want help to speak to customer support"
+      },
+      {
+        "category": "CONTACT",
+        "intent": "contact_customer_service",
+        "flags": "BIL",
+        "instruction": "do you have a free number to talk to customer assistance?"
+      }
+    ],
+    "contact_human_agent": [
+      {
+        "category": "CONTACT",
+        "intent": "contact_human_agent",
+        "flags": "BCEL",
+        "instruction": "I do not understand you, help me chatting with someone"
+      },
+      {
+        "category": "CONTACT",
+        "intent": "contact_human_agent",
+        "flags": "BIL",
+        "instruction": "can I talk to a person?"
+      }
+    ],
+    "create_account": [
+      {
+        "category": "ACCOUNT",
+        "intent": "create_account",
+        "flags": "BKLZ",
+        "instruction": "new {{Account Type}} acount for wife"
+      },
+      {
+        "category": "ACCOUNT",
+        "intent": "create_account",
+        "flags": "BILW",
+        "instruction": "how to open a different fucking {{Account Type}} account for my father?"
+      }
+    ],
+    "delete_account": [
+      {
+        "category": "ACCOUNT",
+        "intent": "delete_account",
+        "flags": "BKLZ",
+        "instruction": "closing  platinum account"
+      },
+      {
+        "category": "ACCOUNT",
+        "intent": "delete_account",
+        "flags": "BL",
+        "instruction": "I don't know how I can remove my standard account"
+      }
+    ],
+    "delivery_options": [
+      {
+        "category": "DELIVERY",
+        "intent": "delivery_options",
+        "flags": "BILMP",
+        "instruction": "could you help me check what delivery methods you offer?"
+      },
+      {
+        "category": "DELIVERY",
+        "intent": "delivery_options",
+        "flags": "BILM",
+        "instruction": "can you help me see what shipping methods you offer?"
+      }
+    ],
+    "delivery_period": [
+      {
+        "category": "DELIVERY",
+        "intent": "delivery_period",
+        "flags": "BLQZ",
+        "instruction": "need help seeing when my packageis going to arrive"
+      },
+      {
+        "category": "DELIVERY",
+        "intent": "delivery_period",
+        "flags": "BCLW",
+        "instruction": "I need to see how soon can I expect my damn order, help me"
+      }
+    ],
+    "edit_account": [
+      {
+        "category": "ACCOUNT",
+        "intent": "edit_account",
+        "flags": "BL",
+        "instruction": "correcting data on {{Account Type}} account"
+      },
+      {
+        "category": "ACCOUNT",
+        "intent": "edit_account",
+        "flags": "BQ",
+        "instruction": "i have to edit my personal info"
+      }
+    ],
+    "get_invoice": [
+      {
+        "category": "INVOICE",
+        "intent": "get_invoice",
+        "flags": "BLQ",
+        "instruction": "i dont know what i need to do to download my bill #85632"
+      },
+      {
+        "category": "INVOICE",
+        "intent": "get_invoice",
+        "flags": "BLQ",
+        "instruction": "want assistance to download invoice #85632"
+      }
+    ],
+    "get_refund": [
+      {
+        "category": "REFUND",
+        "intent": "get_refund",
+        "flags": "BIL",
+        "instruction": "how do I get a compensation of my money?"
+      },
+      {
+        "category": "REFUND",
+        "intent": "get_refund",
+        "flags": "BEQ",
+        "instruction": "i do not know what i have to do to get my money back"
+      }
+    ],
+    "newsletter_subscription": [
+      {
+        "category": "SUBSCRIPTION",
+        "intent": "newsletter_subscription",
+        "flags": "BLQZ",
+        "instruction": "i try to unsubscribe to ur companu newsletter"
+      },
+      {
+        "category": "SUBSCRIPTION",
+        "intent": "newsletter_subscription",
+        "flags": "BCQZ",
+        "instruction": "need to cancel the company newslettef subscription help me"
+      }
+    ],
+    "payment_issue": [
+      {
+        "category": "PAYMENT",
+        "intent": "payment_issue",
+        "flags": "BCILQ",
+        "instruction": "i cant make a payment where can i notify of an error"
+      },
+      {
+        "category": "PAYMENT",
+        "intent": "payment_issue",
+        "flags": "BKLM",
+        "instruction": "problem with payments"
+      }
+    ],
+    "place_order": [
+      {
+        "category": "ORDER",
+        "intent": "place_order",
+        "flags": "BCIL",
+        "instruction": "I have to order something, can I get some help?"
+      },
+      {
+        "category": "ORDER",
+        "intent": "place_order",
+        "flags": "BIL",
+        "instruction": "how do I order a product?"
+      }
+    ],
+    "recover_password": [
+      {
+        "category": "ACCOUNT",
+        "intent": "recover_password",
+        "flags": "BIL",
+        "instruction": "can I reset the PIN of my user profile?"
+      },
+      {
+        "category": "ACCOUNT",
+        "intent": "recover_password",
+        "flags": "BLNW",
+        "instruction": "I can't retrieve my goddamn user access key"
+      }
+    ],
+    "registration_problems": [
+      {
+        "category": "ACCOUNT",
+        "intent": "registration_problems",
+        "flags": "BL",
+        "instruction": "I need support with my sign-up"
+      },
+      {
+        "category": "ACCOUNT",
+        "intent": "registration_problems",
+        "flags": "BILM",
+        "instruction": "can you help me to report errors with registrations?"
+      }
+    ],
+    "review": [
+      {
+        "category": "FEEDBACK",
+        "intent": "review",
+        "flags": "BILQ",
+        "instruction": "uhave a method to leave an opinion about ur services"
+      },
+      {
+        "category": "FEEDBACK",
+        "intent": "review",
+        "flags": "BL",
+        "instruction": "I need help to leave a review about your products"
+      }
+    ],
+    "set_up_shipping_address": [
+      {
+        "category": "SHIPPING",
+        "intent": "set_up_shipping_address",
+        "flags": "BL",
+        "instruction": "error setting the shipping address up"
+      },
+      {
+        "category": "SHIPPING",
+        "intent": "set_up_shipping_address",
+        "flags": "BLZ",
+        "instruction": "I want help to sdt up the new shipping address"
+      }
+    ],
+    "switch_account": [
+      {
+        "category": "ACCOUNT",
+        "intent": "switch_account",
+        "flags": "BK",
+        "instruction": "switch user"
+      },
+      {
+        "category": "ACCOUNT",
+        "intent": "switch_account",
+        "flags": "BLQ",
+        "instruction": "i dont know how to change to the {{Account Type}} account"
+      }
+    ],
+    "track_order": [
+      {
+        "category": "ORDER",
+        "intent": "track_order",
+        "flags": "BLQZ",
+        "instruction": "needx help to check the ETA of purchase {{Order Number}}"
+      },
+      {
+        "category": "ORDER",
+        "intent": "track_order",
+        "flags": "BKLQ",
+        "instruction": "ETA of purchase {{Order Number}}"
+      }
+    ],
+    "track_refund": [
+      {
+        "category": "REFUND",
+        "intent": "track_refund",
+        "flags": "BIL",
+        "instruction": "can I see if there is anything new on the reimbursement?"
+      },
+      {
+        "category": "REFUND",
+        "intent": "track_refund",
+        "flags": "B",
+        "instruction": "I expect a refund of {{Refund Amount}} dollars"
+      }
+    ]
+  }
+}
